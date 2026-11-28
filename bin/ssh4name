@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+ip=$(ip4name $1)
+[ $ip. == . ] && exit
+shift
+echo }}} ssh -i $TILT_PEM ec2-user@$ip
+ssh -i $TILT_PEM ec2-user@$ip

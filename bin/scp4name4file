@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+ip=$(ip4name $1)
+src=$2
+dst=$3
+[ $ip. == . ] && exit
+shift
+echo }}} scp -i $TILT_PEM $src ec2-user@$ip:$dst
+scp -i $TILT_PEM $src ec2-user@$ip:$dst

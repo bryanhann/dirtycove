@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+cd $(dirname $0)
+[ ! -z $COVE_REPO ] && echo already workong on COVE && exit
+_export () { export $1="$2"; }
+_export COVE_REPO $PWD
+_export PATH      $PWD/bin:$PATH
+echo BEGIN WORKON $COVE_REPO
+table
+bash
+echo END WORKON $COVE_REPO
+

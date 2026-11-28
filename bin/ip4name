@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+id=$(id4name $1)
+[ $id. == . ] && exit
+aws ec2 describe-instances \
+	--query "Reservations[*].Instances[*].{PublicIp:PublicIpAddress}" \
+	--instance-ids $id \
+       	--output text
+
