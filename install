@@ -1,18 +1,5 @@
 #!/usr/bin/env bash
-cat <<EOF
-
-#########################################################
-#                                                       #
-#   The dirty cove will now install the script          #
-#                                                       #
-#       ~/.local/bin/dirtycove                          #
-#                                                       #
-#########################################################
-
-EOF
 cd $(dirname $0)
 echo "$PWD/workon \"\$@\"" > ~/.local/bin/dirtycove
 chmod +x ~/.local/bin/dirtycove
-
-echo Script installed.
-echo
+echo "script [dirtycove] written to ~/.local/bin/dirtycove"
