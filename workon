@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
 cd $(dirname $0)
-[ ! -z $COVE_REPO ] && echo already workong on COVE && exit
 _export () { export $1="$2"; }
 _export COVE_REPO $PWD
 _export PATH      $PWD/bin:$PATH
-echo BEGIN WORKON $COVE_REPO
-table
-bash
-echo END WORKON $COVE_REPO
+_export rcfile    $PWD/flags/flag$1.sh
+_export TXT_USAGE $COVE_REPO/messages/usage.txt
+_export TXT_ENTER $COVE_REPO/messages/enter.txt
+_export TXT_EXIT  $COVE_REPO/messages/exit.txt
 
+shift
+
+[ ! -f $rcfile ] && cat $TXT_USAGE
+[ ! -f $rcfile ] && exit
+[ ! -z $DIRTYCOVE_SHELL ] && echo already in the dirty cove
+[ ! -z $DIRTYCOVE_SHELL ] && exit
+
+export DIRTYCOVE_SHELL=1
+bash --rcfile $rcfile
+cat $TXT_EXIT

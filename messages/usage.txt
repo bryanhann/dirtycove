@@ -1,0 +1,23 @@
+USAGE:
+    
+    dirtycove --safe
+    dirtycove --rich
+    dirtycove --none
+
+DESCRIPTION:
+
+    Invoking [dirtycove] puts you in an interactive
+    bash shell with the dirtycove's bin on [\$PATH].
+    Operations typically require credentials to be
+    sourced from [~/DIRTCOVE].be sourced.
+    These credentials are found in [~/DIRTCOVE].
+
+    --safe
+        load credentials without invoking [~/.bashrc]
+
+    --rich
+        load credentials after invoking [~/.bashrc]
+
+    --none
+        don't load credentials, just source [~/.bashrc]
+
